@@ -69,8 +69,19 @@
   }
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
+}
+
+#app {
+  min-width: 0;
+  max-width: 100%;
 }
 
 h1,
@@ -326,6 +337,8 @@ code {
   background: var(--gradient-card);
   box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 20px 50px -20px rgba(37, 99, 235, 0.2);
   border-radius: 0;
+  overflow-x: hidden;
+  min-width: 0;
 }
 
 .pte-header {
@@ -692,6 +705,8 @@ code {
   padding: 20px;
   background: var(--gradient-card);
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12), 0 2px 8px rgba(0,0,0,0.04);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .pte-card h2 {
@@ -1881,6 +1896,8 @@ code {
   align-items: center;
   max-width: 960px;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1944,8 +1961,11 @@ code {
   background: #fff;
   border-radius: 0 0 16px 16px;
   overflow: hidden;
+  overflow-x: hidden;
   text-align: center;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 .pte-hero__main-title {
@@ -2069,8 +2089,16 @@ code {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  transform: translateX(2in);
+  transform: none;
   text-align: center;
+  box-sizing: border-box;
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+@media (min-width: 1024px) {
+  .pte-hero__actions-stack {
+    transform: translateX(2in);
+  }
 }
 .pte-hero__actions-center {
   display: inline-flex;
@@ -2087,6 +2115,7 @@ code {
 .pte-hero__actions-row--five {
   flex-wrap: nowrap;
   justify-content: center;
+  max-width: 100%;
 }
 .pte-hero__actions-row--five .pte-btn {
   font-size: 12px !important;
@@ -2187,12 +2216,15 @@ code {
 }
 .pte-clb-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-bottom: 28px;
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  max-width: 100%;
 }
 .pte-clb-table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
   font-family: system-ui, 'Segoe UI', Roboto, 'Open Sans', sans-serif;
   font-size: 16px;
@@ -3467,4 +3499,120 @@ code {
 
 .small {
   font-size: 13px;
+}
+
+/* --- Phone: no overlapping header — logo row, then Home / Sign in / Sign up centered --- */
+@media (max-width: 639px) {
+  .pte-header {
+    padding: 12px max(10px, env(safe-area-inset-right)) 14px max(10px, env(safe-area-inset-left));
+    align-items: stretch;
+  }
+  .pte-header--centered {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .pte-header--centered .pte-logo-link {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .pte-brand--center .pte-brand__title {
+    font-size: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pte-brand__headphone {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .pte-header-actions {
+    position: static !important;
+    transform: none !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    overflow: visible;
+  }
+  .pte-header-chip {
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+  }
+  .pte-brand__tag {
+    font-size: 10px !important;
+    line-height: 1.35;
+    padding: 0 4px;
+  }
+  .pte-brand__sub {
+    font-size: 9px !important;
+  }
+  .pte-main {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .pte-hero--infographic {
+    padding: 20px 12px 16px;
+  }
+  .pte-hero__actions-stack {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 100%;
+  }
+  .pte-hero__actions-row--five .pte-btn {
+    font-size: 11px !important;
+    padding: 6px 9px !important;
+  }
+  .pte-btn--start {
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+  }
+  .pte-home-dashboard {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Narrow / mobile / tablet: same two button rows as desktop — swipe horizontally if needed */
+@media (max-width: 1023px) {
+  .pte-hero__actions-center {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+    box-sizing: border-box;
+  }
+  .pte-hero__actions-row--five {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 768px) {
+  .pte-home-clb {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box;
+  }
 }
